@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import { evidence as e, labels as l } from "../../data/copy";
+import { records, type RecordData } from "../../lib/evidence";
+export async function getStaticPaths() {
+  return (await records()).map(record => ({ params: { slug: record.slug }, props: { record } }));
+}
+interface Props { record: RecordData }
+const { record: r } = Astro.props;
+const draft = r.publicationStatus === "draft";
+---
+<Base title={r.title} description={r.imageDescription || r.interpretation} exclude={draft}>
+  <article class="wrap subpage record">
+    <nav aria-label={e.breadcrumb}><a href="/">{l.home}</a> / <a href="/evidence/">{l.evidence}</a> / {r.title}</nav>
+    <p class="label">{e.record} {r.id}{draft && ` · ${e.draft}`}</p>
+    <h1>{r.title}</h1>
+    <figure>
+      {!draft && r.image ?
+        <Image src={r.image} alt={r.imageAlt!} widths={[640, 1000, 1600, 2200]} sizes="(min-width: 1150px) 1060px, 94vw" priority /> :
+        <div class="placeholder">{e.draft}</div>}
+      {!draft && <figcaption>
+        {r.imageDescription}
+        <span>{r.locationLabel} {r.capturedAt && <>{e.captured} <time>{r.capturedAt}</time> · </>}
+          {e.credit} {r.sourceUrl ? <a href={r.sourceUrl}>{r.credit}</a> : r.credit}
+        </span>
+      </figcaption>}
+    </figure>
+    <div class="reading">
+      <h2>{e.interpretation}</h2>
+      <p>{r.interpretation}</p>
+      <h2>{e.explanation}</h2>
+      <p>{r.ordinaryExplanation}</p>
+      {!draft && <p class="meta">{e.published} <time>{r.publishedAt}</time></p>}
+      <div class="actions">
+        <a class="text-link" href="/evidence/">{e.back}</a>
+        <a class="text-link" href="/shop/">{l.raise}</a>
+      </div>
+    </div>
+  </article>
+</Base>

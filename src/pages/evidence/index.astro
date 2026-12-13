@@ -1,0 +1,15 @@
+---
+import Base from "../../layouts/Base.astro";
+import EvidenceList from "../../components/EvidenceList.astro";
+import Spot from "../../components/Spot.astro";
+import { evidence as e } from "../../data/copy";
+import { records } from "../../lib/evidence";
+const entries = await records();
+---
+<Base title={e.heading} description={e.description}>
+  <section class="wrap subpage centered">
+    <Spot item="camera" />
+    <h1>{e.heading}</h1>
+    <EvidenceList entries={entries} />
+  </section>
+</Base>

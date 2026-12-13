@@ -1,0 +1,80 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Spot from "../components/Spot.astro";
+import EvidenceList from "../components/EvidenceList.astro";
+import bay from "../assets/brand/bay.png";
+import { labels as l, home as h, evidence } from "../data/copy";
+import { crewneck, buyLink } from "../data/products";
+import { records } from "../lib/evidence";
+const archive = await records();
+const featured = archive.filter(entry => entry.featured).slice(0, 3);
+---
+<Base title={h.title} description={h.description}>
+  <section class="hero wrap">
+    <div>
+      <p class="label location"><Icon name="waves" />{l.brand} · {l.location}</p>
+      <h1>{h.heading}</h1>
+      <p class="lead">{buyLink(crewneck) ? h.selling : h.preview}</p>
+      <div class="actions">
+        <a href="/evidence/" class="button">{l.review} <Icon /></a>
+        <a href="/shop/" class="text-link">{l.raise}</a>
+      </div>
+    </div>
+    <figure>
+      <Image src={bay} alt={h.illustrationAlt} widths={[640, 960, 1280, 1536]} sizes="(min-width: 1400px) 680px, (min-width: 900px) 50vw, 95vw" priority quality={90} />
+      <figcaption><span>{h.figure}</span> {h.caption}</figcaption>
+    </figure>
+  </section>
+
+  <div class="wrap investigation">
+    <div class="columns">
+      <section id="what-is-bay-monster">
+        <div class="section-title"><Spot item="binoculars" /><h2>{h.what}</h2></div>
+        {h.intro.map(p => <p>{p}</p>)}
+      </section>
+      <section>
+        <div class="section-title"><Spot item="camera" /><h2>{h.knowledge}</h2></div>
+        {h.investigation.map(p => <p>{p}</p>)}
+        {!archive.length && <p class="empty">{evidence.empty}</p>}
+        <a class="text-link" href="/evidence/">{l.archive} <Icon /></a>
+      </section>
+    </div>
+    {!!featured.length && <EvidenceList entries={featured} />}
+  </div>
+
+  <section id="theories" class="wrap">
+    <h2>{h.theories}</h2>
+    <div class="theories">
+      {h.possibilities.map(([title, body], index) => <div>
+        <div class="drawing"><Spot item={index} /></div>
+        <h3>{title}</h3>
+        <p>{body}</p>
+      </div>)}
+    </div>
+  </section>
+
+  <section id="what-can-we-do">
+    <div class="wrap pitch">
+      <div>
+        <h2>{h.action}</h2>
+        {h.pitch.map(p => <p>{p}</p>)}
+        <p><strong>{h.proceeds}</strong></p>
+        <a class="button" href="/shop/">{l.raise} <Icon /></a>
+      </div>
+      <a href="/shop/" class="sample">
+        <Image src={crewneck.images[0].src} alt={crewneck.images[0].alt} widths={[540, 900, 1200]} sizes="(min-width: 900px) 40vw, 90vw" width={900} />
+        <span class="text-link">{h.explore} <Icon /></span>
+      </a>
+    </div>
+  </section>
+  <section id="questions" class="wrap">
+    <h2>{h.questions}</h2>
+    <div>
+      {h.faq.map(([question, answer]) => (
+        <details><summary>{question}</summary><p>{answer}</p></details>
+      ))}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 108" fill="#102e46">
+  <title>Bay Monster — Ocean City, NJ</title>
+  <path fill="none" stroke="#102e46" stroke-width="6" d="M4 36Q4 21 21 17Q136 -9 251 17Q268 21 268 36V89Q268 104 253 104H19Q4 104 4 89Z"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif" text-anchor="middle" font-weight="bold">
+    <text transform="translate(136 63) scale(.673 1)" font-size="43" letter-spacing="1">BAY MONSTER</text>
+    <text x="138" y="89" font-size="20" letter-spacing="4.2">OCEAN CITY, NJ</text>
+  </g>
+</svg>

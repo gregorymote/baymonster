@@ -1,0 +1,77 @@
+---
+import { labels as l } from "../data/copy";
+import { site } from "../data/site";
+import Icon from "../components/Icon.astro";
+import "../styles/global.css";
+
+interface Props { title: string; description: string; exclude?: boolean }
+const { title, description, exclude } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = site.origin && !exclude ? new URL(path, site.origin) : undefined;
+const pageTitle = path === "/" ? title : `${title} | ${l.brand}`;
+const brand = `${l.brand} — ${l.location}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={site.indexed && !exclude ? "index, follow" : "noindex, follow"} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {canonical && <>
+      <link rel="canonical" href={canonical} />
+      <meta property="og:url" content={canonical.href} />
+      <meta property="og:image" content={new URL("/og-image.png", canonical).href} />
+      <meta property="og:image:alt" content={brand} />
+      <link rel="sitemap" href="/sitemap.xml" type="application/xml" />
+    </>}
+  </head>
+  <body>
+    <a href="#main" class="skip button">{l.skip}</a>
+    <header class="wrap">
+      <a href="/" class="brand" aria-label={`${brand} — ${l.home}`}>
+        <img src="/badge.svg" alt={brand} width="155" height="62" />
+      </a>
+      <button id="toggle" aria-expanded="false" aria-controls="primary" hidden>{l.menu} <Icon name="menu" /></button>
+      <nav id="primary" aria-label={l.nav}>
+        <a href="/evidence/" aria-current={path === "/evidence/" ? "page" : undefined}>{l.evidence}</a>
+        <a href="/#theories">{l.theories}</a>
+        <a href="/shop/" class="button outline" aria-current={path === "/shop/" ? "page" : undefined}><Icon name="bag" />{l.awareness}</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="wrap">
+      <div>
+        <a href="/"><strong>{l.brand}</strong> · {l.location}</a>
+        <p>{l.footerNote}</p>
+      </div>
+      <nav aria-label={l.footer}>
+        <a href="/about/">{l.about}</a>
+        <a href="/shop/">{l.shop}</a>
+        {site.email && <a href={`mailto:${site.email}`}>{l.contact}</a>}
+        {site.social && <a href={site.social}>{l.social}</a>}
+      </nav>
+    </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>("#toggle")!;
+      const menu = document.querySelector("#primary")!;
+      toggle.hidden = false;
+      const close = () => toggle.setAttribute("aria-expanded", "false");
+      toggle.addEventListener("click", () => {
+        toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+      });
+      menu.addEventListener("click", close);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+          close();
+          toggle.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

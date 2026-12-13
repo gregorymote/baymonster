@@ -1,0 +1,10 @@
+---
+interface Props { name?: "arrow" | "bag" | "waves" | "menu" }
+const { name = "arrow" } = Astro.props;
+---
+<svg class={name} viewBox={name === "waves" ? "0 0 36 24" : "0 0 24 24"} width={name === "waves" ? 36 : 20} height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {name === "arrow" && <path d="M3 12h17m-7-7 7 7-7 7"/>}
+  {name === "bag" && <path d="M4.5 7h15l1.25 14H3.25L4.5 7ZM9 9V5a3 3 0 0 1 6 0v4"/>}
+  {name === "waves" && <path d="M1 5q4 4 8.5 0t8.5 0 8.5 0 8.5 0M1 12q4 4 8.5 0t8.5 0 8.5 0 8.5 0M1 19q4 4 8.5 0t8.5 0 8.5 0 8.5 0"/>}
+  {name === "menu" && <path d="M2 6h20M2 12h20M2 18h20"/>}
+</svg>

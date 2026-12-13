@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import Spot from "../components/Spot.astro";
+import { missing as m, labels as l } from "../data/copy";
+---
+<Base title={m.heading} description={m.message} exclude>
+  <section class="wrap subpage centered">
+    <Spot item="binoculars" />
+    <h1>{m.heading}</h1>
+    <p>{m.message}</p>
+    <div class="actions">
+      <a href="/" class="button">{m.return}</a>
+      <a href="/evidence/" class="text-link">{l.review}</a>
+    </div>
+  </section>
+</Base>
