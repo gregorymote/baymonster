@@ -1,0 +1,23 @@
+{
+  "id": "004",
+  "slug": "the-blind-spot",
+  "title": "The marsh area thing",
+  "publicationStatus": "published",
+  "image": "../../assets/evidence/IMG_2071.webp",
+  "imageAlt": "Morning view under a striped awning, across a road and reeds to pools of water in a green marsh. A wooden utility pole stands just right of center.",
+  "imageDescription": "A utility pole cuts across the view of the marsh. Shallow pools are visible on either side.",
+  "interpretation": "If Bay Monster spends the day in the reeds and comes out to feed in the early morning, this is where we’d expect to see a head. We took this picture at 6:35 a.m. The timing is excellent. The focus is less so.",
+  "ordinaryExplanation": "A clump of grass and its reflection would give us much the same pair of ears.",
+  "capturedAt": "2024-05-11",
+  "publishedAt": "2026-12-13",
+  "credit": "unbiased Ocean City homeowner",
+  "permissionNote": "Original photograph by the project owner, IMG_2071.HEIC. Supplied for use on this site.",
+  "sortOrder": -3,
+  "detail": {
+    "x": 85.9,
+    "y": 58.35,
+    "lensX": 76,
+    "lensY": 31,
+    "observation": "There’s a dark shape in the water to the right of the pole. At this size we can just make out what might be two ears."
+  }
+}

@@ -2,11 +2,12 @@
 import { Image } from "astro:assets";
 import kit from "../assets/brand/field-kit.png";
 import theories from "../assets/brand/theories.png";
-interface Props { item: "binoculars" | "camera" | number }
+const positions = { binoculars: 0, camera: 1, fish: 0, portal: 1, boat: 2 };
+interface Props { item: keyof typeof positions }
 const { item } = Astro.props;
-const field = typeof item === "string";
-const index = item === "camera" ? 1 : item === "binoculars" ? 0 : item;
+const field = item === "camera" || item === "binoculars";
+const index = positions[item];
 ---
-<span class:list={["spot", { kit: field, portal: item === 1 }]} aria-hidden="true">
+<span class:list={["spot", { kit: field, portal: item === "portal" }]} aria-hidden="true">
   <Image src={field ? kit : theories} width={field ? 720 : 1428} quality={86} alt="" style={`left: -${index * 100}%`} />
 </span>

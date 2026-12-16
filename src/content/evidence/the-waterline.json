@@ -1,0 +1,30 @@
+{
+  "id": "006",
+  "slug": "the-waterline",
+  "title": "The waterline",
+  "publicationStatus": "published",
+  "image": "../../assets/evidence/IMG_2975.webp",
+  "imageAlt": "A wet road, a utility pole and a row of tall reeds in front of a broad stretch of gray water. A line of shrubs breaks the surface beyond the reeds.",
+  "imageDescription": "Water reaches the edge of the road. Behind the reeds, only a few strips of grass and shrubs remain above water.",
+  "interpretation": "Our theory is that the incoming tide brings two bays up to the same level, one here in Ocean City and one in another dimension. For a few minutes the channels line up at this gap. Bay Monster can swim straight through. When the tide goes out, the way home closes.",
+  "note": {
+    "heading": "Is Bay Monster a local cryptid?",
+    "paragraphs": [
+      "A cryptid is a creature whose existence is rumored but unproven. We think Bay Monster qualifies. We can personally vouch for the rumor. We started it.",
+      "Whether you count as a local if you’re only here at high tide is another question."
+    ]
+  },
+  "ordinaryExplanation": "Water has covered a low stretch of marsh. So far we’ve only photographed this side.",
+  "capturedAt": "2025-08-21",
+  "publishedAt": "2026-12-13",
+  "credit": "unbiased Ocean City homeowner",
+  "permissionNote": "Original photograph by the project owner, IMG_2975.HEIC. Supplied for use on this site.",
+  "sortOrder": -1,
+  "detail": {
+    "x": 28.7,
+    "y": 46.55,
+    "lensX": 30,
+    "lensY": 23,
+    "observation": "Look just left of the pole. At high tide the gap between the trees looks wide enough for something to swim through."
+  }
+}

@@ -1,0 +1,10 @@
+---
+import { evidence as e } from "../data/copy";
+import type { RecordData } from "../lib/evidence";
+interface Props { record: RecordData }
+const { record: r } = Astro.props;
+---
+<span class="photo-credit">
+  {e.credit} {r.sourceUrl ? <a href={r.sourceUrl}>{r.credit}</a> : r.credit}
+  {r.license && <Fragment> · <a href={r.licenseUrl}>{r.license}</a>{r.changes && ` · ${r.changes}`}</Fragment>}
+</span>

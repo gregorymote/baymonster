@@ -5,3 +5,5 @@ dist/
 .env*
 !.env.example
 .DS_Store
+# Keep the working brief, camera originals and location metadata local.
+/context/

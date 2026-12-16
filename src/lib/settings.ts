@@ -13,16 +13,3 @@ export function publication(input: string | undefined, allowIndex: boolean, dev:
   const origin = !dev && url && url.href === url.origin + "/" ? url.origin : undefined;
   return { origin, indexed: Boolean(origin && allowIndex) };
 }
-
-export interface Sale {
-  status: "preview" | "available" | "sold-out";
-  price?: number;
-  currency?: string;
-  checkoutUrl?: string;
-}
-
-export function checkout(item: Sale, enabled: boolean) {
-  if (!enabled || item.status !== "available" || !Number.isFinite(item.price) ||
-      !item.price || item.price < 0 || !/^[A-Z]{3}$/.test(item.currency ?? "")) return;
-  return httpsUrl(item.checkoutUrl)?.href;
-}

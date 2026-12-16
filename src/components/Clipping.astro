@@ -1,0 +1,51 @@
+---
+import { clipping as c } from "../data/clipping";
+---
+<div class="clipping">
+  <div class="sheet">
+    <div class="masthead">{c.paper}</div>
+    <div class="issue"><span>{c.town}</span><span>{c.issue}</span><span>{c.price}</span></div>
+    <h1>{c.headline}</h1>
+    <div class="subhead">{c.subhead}</div>
+    <div class="story">
+      {c.paragraphs.map(p => <p>{p}</p>)}
+    </div>
+  </div>
+  <p class="byline">{c.label}</p>
+</div>
+<style>
+  .clipping { display: block; text-decoration: none; container-type: inline-size; min-width: 0; }
+  .sheet {
+    background: #eee4ca url("/paper.svg");
+    color: #302c24;
+    font-family: var(--serif);
+    padding: 5cqw 6cqw;
+    box-shadow: 0 2px 4px #46351a24, 0 8px 18px #46351a0a;
+    border: 1px solid #d4c7ac;
+    text-align: center;
+  }
+  .masthead { font-size: 8.5cqw; font-weight: 800; line-height: 1.1; letter-spacing: -.045em; }
+  .issue {
+    border-top: 3px double; border-bottom: 1px solid;
+    display: flex; justify-content: space-between; gap: .25rem; padding: .45em 0 .32em;
+    font-size: clamp(.7rem, 2.4cqw, 1rem); font-weight: 600; line-height: 1.2;
+    text-transform: uppercase; letter-spacing: .035em;
+  }
+  h1 { margin: 3.4cqw 0 1cqw; font-size: 6.6cqw; font-weight: 750; color: inherit; letter-spacing: -.04em; }
+  .subhead { font-size: clamp(.97rem, 3.8cqw, 1.9rem); font-style: italic; line-height: 1.2; }
+  .story { text-align: left; columns: 2; column-gap: 6cqw; column-rule: 1px solid #a79f89; font-size: clamp(1.07rem, 2.4cqw, 1.3rem); line-height: 1.48; }
+  .subhead:after { display: block; content: ""; width: 18%; border-bottom: 1px solid; margin: 2cqw auto 2.3cqw; }
+  .story p:first-child:first-letter { font-weight: 750; font-size: 1.18em; }
+  .story p + p { margin: 0; text-indent: 1.25em; }
+  .byline { margin-top: 1rem; font-size: .92rem; color: var(--soft); }
+  @container (max-width: 630px) {
+    .story { columns: 1; }
+  }
+  @container (max-width: 460px) {
+    .issue span:last-child { display: none; }
+    h1 { font-size: 8.5cqw; margin-block: 1rem .4rem; }
+    .issue { text-transform: none; font-size: clamp(.72rem,3.1cqw,.9rem); letter-spacing: 0; }
+    .subhead:after { margin-block: .75rem; }
+    .sheet { padding-block: 1.5rem; }
+  }
+</style>

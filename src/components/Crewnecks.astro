@@ -1,0 +1,84 @@
+---
+import { Image } from "astro:assets";
+import { site } from "../data/site";
+import photo from "../assets/crewnecks.webp";
+import { crewnecks as c, home } from "../data/copy";
+---
+<section id="what-can-we-do" aria-labelledby="awareness-heading">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="awareness-heading">{home.action}</h2>
+      {home.pitch.map(paragraph => <p>{paragraph}</p>)}
+    </div>
+    <div class="preview">
+      <Image src={photo} alt={c.alt} widths={[480, 800, 1200, 1500]}
+        sizes="(min-width: 1400px) 700px, (min-width: 921px) 52vw, 108vw" quality={88} />
+    </div>
+    <div class="mailing-list">
+      <h3>{c.title}</h3>
+      <p>{!site.formId && <strong>{c.pending} </strong>}{c.invitation}</p>
+      {site.formId ? (
+        <div class="embed">
+          <p hidden role="status">{c.unavailable}</p>
+          <script is:inline async src={`https://eocampaign1.com/form/${site.formId}.js`}
+            data-form={site.formId} onerror="this.previousElementSibling.hidden = false"></script>
+          <noscript>{c.unavailable}</noscript>
+        </div>
+      ) : (
+        <div class="sample-fields">
+          <input type="email" aria-label={c.email} placeholder={c.email} disabled />
+          <button type="button" class="button" disabled>{c.notify}</button>
+        </div>
+      )}
+      <p class="privacy">{c.privacy}</p>
+    </div>
+  </div>
+</section>
+<style>
+  section { background: var(--ink); color: var(--paper); }
+  .wrap {
+    display: grid;
+    grid-template-columns: 1fr 46%;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 8%;
+    row-gap: 1.75rem;
+    padding-block: var(--space);
+  }
+  .intro { align-self: end; }
+  h2 { color: inherit; margin-bottom: 1.25rem; }
+  p { text-wrap: pretty; }
+  /* The frame keeps both chest badges in view at every viewport width. */
+  .preview { grid-column: 2; grid-row: 1 / 3; overflow: hidden; position: relative; aspect-ratio: 1.1; width: 100%; }
+  .preview img { position: absolute; width: 122%; max-width: none; left: -21%; top: -47%; }
+  .mailing-list { align-self: start; min-width: 0; border-top: 1px solid #ffffff50; padding-top: 1.75rem; }
+  h3 { color: inherit; margin-bottom: .7rem; }
+  .sample-fields, .embed { margin-top: 1.25rem; }
+  .sample-fields { display: flex; flex-wrap: wrap; gap: .75rem; }
+  input, button { font-family: inherit; font-size: 1rem; border-radius: 5px; min-height: 50px; cursor: not-allowed; opacity: 1; }
+  input { flex: 1 1 12rem; min-width: 0; padding: .8rem 1rem; background: transparent; border: 1px solid #aab9c1; }
+  input::placeholder { color: #e1e6e5; opacity: 1; }
+  .button { flex: 1 0 auto; background: #d8d8cc; color: var(--ink); border: 0; }
+  /* EmailOctopus injects its controls and theme after the page loads. */
+  .embed :global(.form-container) { max-width: none !important; }
+  .embed :global(input:is([type="email"], [type="submit"])) {
+    font-family: "DM Sans", sans-serif !important;
+    font-size: 1rem !important;
+    min-height: 50px;
+    border-radius: 5px;
+  }
+  .embed :global(input[type="submit"]) {
+    background: var(--paper) !important;
+    color: var(--ink) !important;
+    border-color: var(--paper) !important;
+    font-weight: 650 !important;
+  }
+  .embed :global(input[type="submit"]:hover) { background: #e3ead9 !important; }
+  .embed :global(input:focus-visible) { outline: 3px solid #ffcf89; outline-offset: 2px; }
+  .embed :global(.mastfoot.no-bg) { background: var(--paper) !important; border-radius: 4px; }
+  .privacy { color: #e1e6e5; font-size: .93rem; line-height: 1.5; margin-top: .9rem; }
+  @media (max-width: 920px) {
+    .wrap { grid-template-columns: 1fr; grid-template-rows: auto; max-width: 560px; gap: 1.5rem; }
+    .preview { grid-column: auto; grid-row: auto; }
+  }
+</style>

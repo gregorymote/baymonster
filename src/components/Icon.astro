@@ -1,10 +1,11 @@
 ---
-interface Props { name?: "arrow" | "bag" | "waves" | "menu" }
+interface Props { name?: "arrow" | "megaphone" | "waves" | "menu" | "camera" }
 const { name = "arrow" } = Astro.props;
 ---
 <svg class={name} viewBox={name === "waves" ? "0 0 36 24" : "0 0 24 24"} width={name === "waves" ? 36 : 20} height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   {name === "arrow" && <path d="M3 12h17m-7-7 7 7-7 7"/>}
-  {name === "bag" && <path d="M4.5 7h15l1.25 14H3.25L4.5 7ZM9 9V5a3 3 0 0 1 6 0v4"/>}
+  {name === "camera" && <><path d="M4 6.5h4L10 4h4l2 2.5h4a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></>}
+  {name === "megaphone" && <path d="M8 7H5a3 3 0 0 0-3 3v1a3 3 0 0 0 3 3h3l10 4V3L8 7Zm0 0v7m-3 0 2 7h4l-2-6.6M21 8a4 4 0 0 1 0 5"/>}
   {name === "waves" && <path d="M1 5q4 4 8.5 0t8.5 0 8.5 0 8.5 0M1 12q4 4 8.5 0t8.5 0 8.5 0 8.5 0M1 19q4 4 8.5 0t8.5 0 8.5 0 8.5 0"/>}
   {name === "menu" && <path d="M2 6h20M2 12h20M2 18h20"/>}
 </svg>

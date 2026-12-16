@@ -3,23 +3,24 @@ import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import Spot from "../components/Spot.astro";
-import EvidenceList from "../components/EvidenceList.astro";
-import bay from "../assets/brand/bay.png";
-import { labels as l, home as h, evidence } from "../data/copy";
-import { crewneck, buyLink } from "../data/products";
+import EvidencePhoto from "../components/EvidencePhoto.astro";
+import PhotoCredit from "../components/PhotoCredit.astro";
+import bay from "../assets/brand/marsh.png";
+import { labels as l, home as h, evidence as e } from "../data/copy";
+import { clipping } from "../data/clipping";
+import Crewnecks from "../components/Crewnecks.astro";
 import { records } from "../lib/evidence";
-const archive = await records();
-const featured = archive.filter(entry => entry.featured).slice(0, 3);
+const entries = await records();
 ---
 <Base title={h.title} description={h.description}>
   <section class="hero wrap">
     <div>
       <p class="label location"><Icon name="waves" />{l.brand} · {l.location}</p>
       <h1>{h.heading}</h1>
-      <p class="lead">{buyLink(crewneck) ? h.selling : h.preview}</p>
+      <p class="lead">{h.lead}</p>
       <div class="actions">
-        <a href="/evidence/" class="button">{l.review} <Icon /></a>
-        <a href="/shop/" class="text-link">{l.raise}</a>
+        <a href="#theories" class="button">{l.seeTheories} <Icon /></a>
+        <a href="#evidence" class="text-link">{l.view}</a>
       </div>
     </div>
     <figure>
@@ -28,47 +29,49 @@ const featured = archive.filter(entry => entry.featured).slice(0, 3);
     </figure>
   </section>
 
-  <div class="wrap investigation">
-    <div class="columns">
-      <section id="what-is-bay-monster">
-        <div class="section-title"><Spot item="binoculars" /><h2>{h.what}</h2></div>
-        {h.intro.map(p => <p>{p}</p>)}
-      </section>
-      <section>
-        <div class="section-title"><Spot item="camera" /><h2>{h.knowledge}</h2></div>
-        {h.investigation.map(p => <p>{p}</p>)}
-        {!archive.length && <p class="empty">{evidence.empty}</p>}
-        <a class="text-link" href="/evidence/">{l.archive} <Icon /></a>
-      </section>
-    </div>
-    {!!featured.length && <EvidenceList entries={featured} />}
-  </div>
-
   <section id="theories" class="wrap">
-    <h2>{h.theories}</h2>
+    <h2 id="who-is-bay-monster">{h.who}</h2>
+    <p>{h.intro}</p>
     <div class="theories">
-      {h.possibilities.map(([title, body], index) => <div>
-        <div class="drawing"><Spot item={index} /></div>
-        <h3>{title}</h3>
-        <p>{body}</p>
-      </div>)}
+      {h.possibilities.map(theory => {
+        const record = entries.find(entry => entry.slug === theory.slug);
+        const Tag = record ? "a" : "div";
+        return <Tag class="theory" href={record ? `/evidence/${record.slug}/` : undefined}>
+          <div class="drawing"><Spot item={theory.illustration} /></div>
+          <h3>{theory.title}</h3>
+          <p>{theory.summary}</p>
+          {record && <span class="text-link"><Icon name="camera" /> {record.title} <Icon /></span>}
+        </Tag>;
+      })}
     </div>
   </section>
 
-  <section id="what-can-we-do">
-    <div class="wrap pitch">
-      <div>
-        <h2>{h.action}</h2>
-        {h.pitch.map(p => <p>{p}</p>)}
-        <p><strong>{h.proceeds}</strong></p>
-        <a class="button" href="/shop/">{l.raise} <Icon /></a>
+  <section id="evidence" class="wrap investigation">
+    <div class="section-title"><Spot item="camera" /><h2>{h.photos}</h2></div>
+    {!!entries.length && <>
+      <p>{h.investigation}</p>
+      <div class="records">
+        {entries.map(record => (
+          <article>
+            <a href={`/evidence/${record.slug}/`} class="card">
+              {record.publicationStatus === "published" && record.image ?
+                <EvidencePhoto record={record} thumbnail /> :
+                <div class="placeholder">{e.draft}</div>}
+              <div class="label">{e.record} {record.id}{record.locationLabel && ` · ${record.locationLabel}`}</div>
+              <h3>{record.title} <Icon /></h3>
+            </a>
+            {record.publicationStatus === "published" && record.license && <PhotoCredit record={record} />}
+          </article>
+        ))}
       </div>
-      <a href="/shop/" class="sample">
-        <Image src={crewneck.images[0].src} alt={crewneck.images[0].alt} widths={[540, 900, 1200]} sizes="(min-width: 900px) 40vw, 90vw" width={900} />
-        <span class="text-link">{h.explore} <Icon /></span>
-      </a>
+    </>}
+    <div class="clipping-link">
+      <span class="label">{clipping.shortLink}</span>
+      <a class="text-link" href={clipping.href}>{clipping.headline} <Icon /></a>
     </div>
   </section>
+
+  <Crewnecks />
   <section id="questions" class="wrap">
     <h2>{h.questions}</h2>
     <div>

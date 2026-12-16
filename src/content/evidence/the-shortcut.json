@@ -1,0 +1,23 @@
+{
+  "id": "005",
+  "slug": "the-shortcut",
+  "title": "The wake",
+  "publicationStatus": "published",
+  "image": "../../assets/evidence/IMG_2084.webp",
+  "imageAlt": "Sunset over the marsh. A faint dark speck appears on the far left, just above the lower power line and below the distant trees.",
+  "imageDescription": "Two power lines cross the view of the marsh and the far shore at sunset.",
+  "interpretation": "At eight times the size, we can almost make out a head. The question is whether it belongs to Bay Monster or to somebody heading home for dinner.",
+  "ordinaryExplanation": "Someone standing in a small boat or sitting on a jet ski.",
+  "capturedAt": "2024-05-17",
+  "publishedAt": "2026-12-13",
+  "credit": "unbiased Ocean City homeowner",
+  "permissionNote": "Original photograph by the project owner, IMG_2084.HEIC. Supplied for use on this site.",
+  "sortOrder": -2,
+  "detail": {
+    "x": 14.7,
+    "y": 41.95,
+    "lensX": 25,
+    "lensY": 21,
+    "observation": "Look way back on the left, just above the lower power line. There’s a faint smudge between the wire and the tree line."
+  }
+}

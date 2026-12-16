@@ -39,20 +39,17 @@ const brand = `${l.brand} — ${l.location}`;
       </a>
       <button id="toggle" aria-expanded="false" aria-controls="primary" hidden>{l.menu} <Icon name="menu" /></button>
       <nav id="primary" aria-label={l.nav}>
-        <a href="/evidence/" aria-current={path === "/evidence/" ? "page" : undefined}>{l.evidence}</a>
         <a href="/#theories">{l.theories}</a>
-        <a href="/shop/" class="button outline" aria-current={path === "/shop/" ? "page" : undefined}><Icon name="bag" />{l.awareness}</a>
+        <a href="/#evidence">{l.evidence}</a>
+        <a href="/#what-can-we-do" class="button outline"><Icon name="megaphone" />{l.awareness}</a>
       </nav>
     </header>
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="wrap">
-      <div>
-        <a href="/"><strong>{l.brand}</strong> · {l.location}</a>
-        <p>{l.footerNote}</p>
-      </div>
+      <a href="/"><strong>{l.brand}</strong> · {l.location}</a>
       <nav aria-label={l.footer}>
         <a href="/about/">{l.about}</a>
-        <a href="/shop/">{l.shop}</a>
+        <a href="/#what-can-we-do">{l.awareness}</a>
         {site.email && <a href={`mailto:${site.email}`}>{l.contact}</a>}
         {site.social && <a href={site.social}>{l.social}</a>}
       </nav>

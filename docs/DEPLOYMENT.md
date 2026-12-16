@@ -1,19 +1,41 @@
-# Cloudflare Workers Static Assets
+# Publishing Bay Monster
 
-**Indexing is off by default.** For a public launch, confirm ownership of the domain, set `SITE_URL` to its full HTTPS origin without a path, set `ALLOW_INDEXING=true` and rebuild. Check that the homepage source contains `index, follow` and the correct canonical. Without both settings pages retain `noindex`. The 404 always stays out of search.
+[baymonster.org](https://baymonster.org/) runs on Cloudflare Workers Static Assets. [wrangler.jsonc](../wrangler.jsonc) binds the root domain to `bay-monster` and serves only `dist/`. A [separate Worker](../wrangler.www.jsonc) permanently redirects `www.baymonster.org` to the same path and query on the HTTPS root domain. Both Workers disable `workers.dev` and version preview URLs.
 
-## Check locally
+## GitHub Actions
 
-Run `npm ci`, `npm run check`, `npm test`, `npm run build` and `npm run preview:cloudflare`. Use the printed local address. Verify the homepage, archive, About, shop, and an unknown path. The latter should return the site’s 404 page with HTTP status 404.
+The [workflow](../.github/workflows/site.yml) checks pull requests into `main`, runs tests, builds the production site and validates both Wrangler configurations. Pushes to `main` also publish both Workers after these checks pass. To publish the latest commit again, open [Actions](https://github.com/gregorymote/baymonster/actions/workflows/site.yml) and choose **Run workflow** on `main`.
 
-[wrangler.jsonc](../wrangler.jsonc) serves only `dist/` with `not_found_handling` set to `404-page`. Astro generates `dist/404.html`. No runtime Worker or adapter is needed. See [Cloudflare’s Astro guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/) and [static HTML routing](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/).
+Publishing requires two [Actions secrets](https://github.com/gregorymote/baymonster/settings/secrets/actions). If either is missing, the workflow reports a warning and skips publishing. Check the **Publish to Cloudflare** step to confirm a release.
 
-## Release only with owner approval
+- `CLOUDFLARE_ACCOUNT_ID` identifies the account owning the domain.
+- `CLOUDFLARE_API_TOKEN` is a dedicated deployment token. Follow [Cloudflare’s GitHub Actions instructions](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/) using **Edit Cloudflare Workers**, limited to the owning account and the `baymonster.org` zone. Keep its value in GitHub Secrets.
 
-1. Confirm the Cloudflare account, Worker name and intended public hostname. Keep all preview environments on the defaults in [.env.example](../.env.example). A noindex preview is still publicly accessible if deployed.
-2. Apply settings as **build-time** environment variables or in a local ignored `.env`. A configured production origin adds canonicals, sharing URLs and `/sitemap.xml` to the static build. Development never emits those. Keep `ENABLE_SALES=false` until the [sales checklist](CONTENT_GUIDE.md#enable-sales) is complete.
-3. Run the local checks again with release settings. Review `dist/index.html` and `dist/sitemap.xml`. Check the domain and confirm only public routes appear.
-4. For a manual release, authenticate using `npx wrangler login`, confirm the account with `npx wrangler whoami`, then run `npx wrangler deploy` from this directory. Alternatively configure Workers Builds with Node 24, build command `npm run build` and deploy command `npx wrangler deploy`. Choose a deployment branch deliberately.
-5. Connect the approved custom domain in the Worker’s Domains & Routes settings. Verify HTTPS, unknown paths, robots metadata, social image and sitemap on the actual domain. Optionally submit the sitemap in Google Search Console after ownership verification.
+## Manual release
 
-Changes to environment values, content or assets require a fresh build and deployment. Restore a known good release by rebuilding and deploying the previous source with its matching configuration.
+Wrangler uploads the local build, including changes you have yet to commit. Review the working tree before building. Use Node 24.10 or newer in the 24.x line. Run `npm ci` on a fresh checkout or after dependency changes.
+
+From the repository root, confirm the Cloudflare account owns the domain. Use `npx wrangler login` if signed out.
+
+```sh
+npx wrangler whoami
+npm run check
+npm test
+SITE_URL=https://baymonster.org ALLOW_INDEXING=true npm run build
+npx wrangler deploy --dry-run
+```
+
+These settings apply at build time. You can also keep them in an ignored local `.env`. A fresh checkout defaults to search indexing off. Before publishing, check `dist/sitemap.xml` for the intended public URLs. To inspect the build locally, run `npm run preview:cloudflare`, open the printed address and stop the preview with Ctrl+C.
+
+When ready to publish, run the following from the same directory.
+
+```sh
+npx wrangler deploy
+npx wrangler deploy --config wrangler.www.jsonc
+```
+
+Check [the homepage](https://baymonster.org/), the signup form, the evidence links and [the sitemap](https://baymonster.org/sitemap.xml) over HTTPS. Public pages should have the correct canonical URL and `index, follow`. An unknown path should serve the custom 404 page with status 404 and `noindex`.
+
+Rebuild before each deployment, including when changing environment settings. To restore an earlier release, rebuild and deploy its source with its matching settings.
+
+See Cloudflare’s guides to [custom domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) and [static HTML routing](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/).

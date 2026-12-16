@@ -1,0 +1,84 @@
+---
+import { Image } from "astro:assets";
+import type { RecordData } from "../lib/evidence";
+import { evidence as e } from "../data/copy";
+
+interface Props { record: RecordData; thumbnail?: boolean }
+const { record: r, thumbnail = false } = Astro.props;
+const d = r.detail;
+const photo = {
+  src: r.image!,
+  widths: thumbnail ? [400, 800, 1200] : [640, 1000, 1600, 1800],
+  sizes: thumbnail ? "(min-width: 721px) 32vw, 90vw" : "(min-width: 921px) 510px, 92vw",
+  priority: !thumbnail,
+};
+// Work in original image coordinates so the line starts at the edge of the circle.
+const aspect = r.image!.height / r.image!.width;
+const angle = d ? Math.atan2((d.lensY - d.y) * aspect, d.lensX - d.x) : 0;
+---
+<div class:list={["evidence-photo", { thumbnail }]}>
+  <div class="frame">
+    <Image {...photo} alt={r.imageAlt!} />
+    {d && <div class="overlay" aria-hidden="true" style={`--x:${d.x}%;--y:${d.y}%;--lens-x:${d.lensX}%;--lens-y:${d.lensY}%;--radius:${20 / aspect}%`}>
+      <span class="ring"></span>
+      {!thumbnail && <>
+        <svg viewBox={`0 0 100 ${100 * aspect}`} preserveAspectRatio="none">
+          <line x1={d.x + 2.5 * Math.cos(angle)} y1={d.y * aspect + 2.5 * Math.sin(angle)}
+            x2={d.lensX} y2={d.lensY * aspect} />
+        </svg>
+        <span class="lens">
+          <Image {...photo} alt="" />
+        </span>
+        <span class="scale">8×</span>
+      </>}
+    </div>}
+  </div>
+  {d && !thumbnail && <label><input type="checkbox" checked />{e.markings}</label>}
+</div>
+<style>
+  .evidence-photo { --pencil: #bb3525; }
+  .frame { position: relative; overflow: hidden; }
+  .frame > img { width: 100%; height: auto; }
+  .overlay, svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .ring, .lens, .scale {
+    position: absolute;
+    left: var(--lens-x);
+    top: var(--lens-y);
+    transform: translate(-50%, -50%);
+  }
+  .ring, .lens { aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 2px var(--pencil), 0 0 0 3px var(--paper); }
+  .ring { left: var(--x); top: var(--y); width: 5%; }
+  .thumbnail .ring { width: 9%; }
+  svg line { stroke: var(--pencil); stroke-width: .4; }
+  .lens { width: 40%; overflow: hidden; }
+  /* A 5%-wide region of the same photograph displayed at 40% width. */
+  .lens img {
+    position: absolute;
+    max-width: none;
+    width: 2000%;
+    height: auto;
+    left: 50%;
+    top: 50%;
+    transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y)));
+  }
+  .scale {
+    top: calc(var(--lens-y) + var(--radius));
+    font: 700 .88rem/1 "DM Sans", sans-serif;
+    color: var(--paper);
+    background: var(--ink);
+    padding: .32rem .55rem;
+    border-radius: 1rem;
+  }
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 44px;
+    font-size: .98rem;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  input { accent-color: var(--ink); width: 1.1rem; height: 1.1rem; margin: 0; }
+  input:focus-visible { outline: 3px solid #b4592d; outline-offset: 3px; }
+  .evidence-photo:has(input:not(:checked)) .overlay { display: none; }
+</style>

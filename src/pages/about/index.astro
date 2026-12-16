@@ -8,11 +8,9 @@ import { about as a, labels as l } from "../../data/copy";
     <p class="label location"><Icon name="waves" />{l.location}</p>
     <h1>{a.heading}</h1>
     {a.paragraphs.map(p => <p>{p}</p>)}
-    <h2>{a.conflict}</h2>
-    <p>{a.disclosure}</p>
     <div class="actions">
-      <a href="/evidence/" class="button">{l.review} <Icon /></a>
-      <a href="/shop/" class="text-link">{l.raise}</a>
+      <a href="/#what-can-we-do" class="button"><Icon name="megaphone" />{l.awareness}</a>
+      <a href="/#evidence" class="text-link">{l.review}</a>
     </div>
   </article>
 </Base>
