@@ -7,6 +7,7 @@ export const labels = {
   home: "Home",
   evidence: "Evidence",
   theories: "Theories",
+  faq: "FAQ",
   awareness: "Raise Awareness",
   about: "About",
   contact: "Email us",
@@ -21,8 +22,8 @@ export const labels = {
 export const home = {
   title: "Bay Monster | Ocean City, New Jersey",
   description: "Who is Bay Monster? Our inconclusive investigation into the marshes and back bays of Ocean City, New Jersey, in photographs.",
-  heading: "Is there a monster in the bay?",
-  lead: "Who's to say? It’d be foolish not to at least explore the possibility given science and time and what not. Research is still inconclusive and we can not confidently confirm nor deny its existence. You’ll have to draw your own conclusions.",
+  heading: "Is there a monster in the OCNJ Bay?",
+  lead: "There could be. It’d be foolish not to at least explore the possibility given science and time and what not. Research is still inconclusive and we can not confidently confirm nor deny its existence. You’ll have to draw your own conclusions.",
   illustrationAlt: "Illustration of a winding channel through a salt marsh at sunset. A red-winged blackbird perches on a reed and an osprey sits on a distant nest.",
   figure: "Fig. 1",
   caption: "An AI-generated illustration of the bay to set the scene.",
