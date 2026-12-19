@@ -7,14 +7,13 @@ Start `npm run dev`, open the local link and save changes in a text editor. Most
 | To change | Edit |
 | --- | --- |
 | Headlines, paragraphs, questions, theories, captions, link labels, page descriptions | [src/data/copy.ts](../src/data/copy.ts) |
-| Fictional newspaper masthead, issue, headline and article | [src/data/clipping.ts](../src/data/clipping.ts). The headline links to the standalone story below the photographs on the homepage. Keep the link in sync with the article filename. |
 | Crewneck preview and mailing list | [copy.ts](../src/data/copy.ts) contains the words. [Crewnecks.astro](../src/components/Crewnecks.astro) controls the crop and layout. |
 | Individual records | One JSON file per entry in [src/content/evidence](../src/content/evidence/) |
 | Email and social link | Copy `.env.example` to `.env` and fill in `CONTACT_EMAIL` and/or `SOCIAL_URL` (HTTPS). Empty values omit the links. |
 | Web badge | [public/badge.svg](../public/badge.svg). Run `node scripts/share-image.mjs` to refresh the sharing graphic and check the lettering. |
 | Illustrations | [src/assets/brand](../src/assets/brand/). Each theory’s `illustration` in `copy.ts` selects `fish`, `boat` or `portal`. |
 
-In the copy file, change the words between double quotes. Keep the commas and brackets. Each paragraph is a separate string. Each question and answer is a pair. The fictional newspaper story is independent of the photo records.
+In the copy file, change the words between double quotes. Keep the commas and brackets. Each paragraph is a separate string. Each question and answer is a pair.
 
 ## Crewneck mailing list
 

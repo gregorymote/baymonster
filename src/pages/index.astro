@@ -7,7 +7,6 @@ import EvidencePhoto from "../components/EvidencePhoto.astro";
 import PhotoCredit from "../components/PhotoCredit.astro";
 import bay from "../assets/brand/marsh.png";
 import { labels as l, home as h, evidence as e } from "../data/copy";
-import { clipping } from "../data/clipping";
 import Crewnecks from "../components/Crewnecks.astro";
 import { records } from "../lib/evidence";
 const entries = await records();
@@ -65,10 +64,6 @@ const entries = await records();
         ))}
       </div>
     </>}
-    <div class="clipping-link">
-      <span class="label">{clipping.shortLink}</span>
-      <a class="text-link" href={clipping.href}>{clipping.headline} <Icon /></a>
-    </div>
   </section>
 
   <Crewnecks />

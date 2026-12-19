@@ -54,7 +54,10 @@ test("the homepage and sitemap include only published records", (t) => {
   assert.match(detail, /canonical" href="https:\/\/example.com\/evidence\/test-record\//);
   assert.match(detail, /content="index, follow"/);
   assert.doesNotMatch(detail, /Private test note/);
-  assert.ok(read("sitemap.xml").includes("https://example.com/evidence/the-bait-thief/"));
+  assert.deepEqual(
+    [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]),
+    ["https://example.com/", "https://example.com/about/", "https://example.com/evidence/test-record/"],
+  );
   assert.doesNotMatch(read("sitemap.xml"), /404/);
   assert.match(read("404.html"), /noindex/);
 

@@ -88,11 +88,6 @@ try {
   assert.ok(await page.locator(".photo-record .frame > img").isVisible());
   await page.locator('.photo-record .actions a[href="/#evidence"]').click();
   await page.waitForURL("**/#evidence");
-  await page.locator(".clipping-link a").click();
-  await page.waitForURL("**/evidence/the-bait-thief/");
-  assert.ok(await page.locator(".clipping .story p").count() > 1);
-  await page.locator(".actions a[href='/#evidence']").click();
-  await page.waitForURL("**/#evidence");
   assert.ok(await page.locator("#evidence").isVisible());
   const toggle = page.locator("#toggle");
   await toggle.focus();
