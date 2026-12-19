@@ -57,10 +57,30 @@ export const home = {
   ],
   questions: "Frequently asked questions",
   faq: [
-    ["Is Bay Monster real?", "We honestly don't know but the least we can do is spread the word so we can figure that out"],
-    ["Where should we look?", "On the bay side of Ocean City, in the channels between the patches of marsh grass."],
-    ["Are these your photographs?", "Yes. We took them ourselves. The tide did most of the work."],
-    ["How do I know if I’ve seen Bay Monster?", "We were hoping you could tell us."],
+    [
+      "Is Bay Monster real?",
+      "We honestly don’t know. At this point, there’s no strong evidence to prove otherwise.",
+    ],
+    [
+      "How many Bay Monsters are there?",
+      "Current research points to 0 or more.",
+    ],
+    [
+      "What does Bay Monster look like?",
+      "Some say it looks like a blurry jet ski. Others say it looks like a seagull struggling to catch a fish. If you think you’ve seen it, you probably haven’t.",
+    ],
+    [
+      "Is believing in Bay Monster against my religion?",
+      "It depends. Most likely not, but you should consult your local clergy before committing to anything serious. Especially theory 3.",
+    ],
+    [
+      "Is Bay Monster just a cool merch brand?",
+      "No. The cool merch serves the very necessary purpose of spreading awareness among residents and visitors in Ocean City, New Jersey.",
+    ],
+    [
+      "Is Bay Monster a nonprofit?",
+      "No… well, not intentionally, at least.",
+    ],
   ],
 };
 
