@@ -79,6 +79,10 @@ export const home = {
       "No. The cool merch serves the very necessary purpose of spreading awareness among residents and visitors in Ocean City, New Jersey.",
     ],
     [
+      "Where can I buy merch to raise awareness?",
+      "The crewnecks are not available for purchase yet as we are still testing the waters. To help us gauge interest, please subscribe to our mailing list and you will be the first to know when they go up on sale.",
+    ],
+    [
       "Is Bay Monster a nonprofit?",
       "No… well, not intentionally, at least.",
     ],
